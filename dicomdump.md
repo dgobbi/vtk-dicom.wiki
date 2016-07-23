@@ -71,7 +71,7 @@ If only a few attributes are to be dumped, then their tags can be given with "-k
     (0020,000E) UI "SeriesInstanceUID" : [1.3.12.2.1107.5.2.30.25490.2014011612063575738142168.0.0.0] (58 bytes)
     (0008,0060) CS "Modality" : [MR] (2 bytes)
 
-For more information on the -k and -q options, see [[Command-Line Tools]].
+For more information on the -k and -q options, see [[Command Line Tools]].
 
 ## Sample output
 
@@ -124,3 +124,7 @@ For more information on the -k and -q options, see [[Command-Line Tools]].
     (0028,1040) CS "PixelIntensityRelationship" : [LIN] (4 bytes)
     (7FE0,0000) UL "GroupLength" : [920084] (4 bytes)
     (7FE0,0010) OB "PixelData" : [...] (compressed)
+
+## See also
+
+* [[dicomtocsv]] if you want the output formatted for use in a spreadsheet
