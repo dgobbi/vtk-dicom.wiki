@@ -1,5 +1,7 @@
 Dump the metadata from a DICOM series as text. 
 
+## Usage
+
     dicomdump file1.dcm [file2.dcm ...]
 
 ## Options
@@ -16,14 +18,60 @@ and dump the metadata for each series.
 
 ## Details
 
-If only a few attributes are to be dumped, then their tags can be given with "-k"
-(the "-k" option can be repeated as many times as needed).  Tags can
-given in hexadecimal GGGG,EEEE format, or in text format as specified
-in the DICOM dictionary.  Alternately, the tags can be listed in a
-query file given with the "-q" option (one tag per line).
-Attributes nested within sequences can be specified by giving a tag
-path e.g. "-k Tag1/Tag2/Tag3".  Either a forward slash or a backslash
-can be used to separate the components of the path.
+The following fields are printed for each attribute:
+
+* the tag, as (GGGG,EEEE) where GGGG and EEEE are in hexadecimal
+* the type, as a VR code
+* the name of the attribute, according to the DICOM dictionary
+* the value of the attribute (see below for more information)
+* the length of the value, in bytes
+
+For example,
+
+    (0008,0070) LO "Manufacturer" : [Acme Products] (14 bytes)
+
+The "name" field is always printed without spaces.  This format of the name is sometimes called the "key", and is given in Part 6 of the DICOM standard.
+
+The "value" is printed in square brackets. To support international files, text values are converted to utf-8 before they are printed. Typical example are as follows:
+
+    [Saskatoon]               typical text value
+    [ORIGINAL\PRIMARY]        multiple values, separated by backslash
+    [This value is long ...]  long value
+    [...]                     unprintable value, such as OB, OW, etc.
+
+For UI values, if the UID is part of the DICOM standard (Part 6), then the meaning is provided in curly braces:
+
+    [1.2.840.10008.5.1.4.1.1.12.1] {X-Ray Angiographic Image Storage}
+
+For sequences, the contents of the sequence are indented and printed immediately below.  The DICOM standard allows sequences to be "fixed length" or "delimited".  The text "(1 item)" in the following sample indicates that the sequence is fixed length, while "(delimited)" would indicate that the sequence is delimited.  Special delimiter data elements such as (FFFE,E0DD) are never printed.  For each item, the text "at offset 2750" indicates where the item appears in the file.
+
+    (0040,0275) SQ "RequestAttributesSequence" : (1 item)
+      ---- SQ Item 0001 at offset 2750 ----
+      (0040,0007) LO "ScheduledProcedureStepDescription" : [MR BRAIN-HEAD] (14 bytes)
+      (0040,0009) SH "ScheduledProcedureStepID" : [MR-14-0003451] (14 bytes)
+      (0040,1001) SH "RequestedProcedureID" : [MR-14-0003451] (14 bytes)
+
+When given multiple input files, dicomdump will collate the attributes series-by-series.  If the attribute values are the same for all files within a series, the attribute is printed just once.  If the value varies from file to file, then the value will be printed for each file:
+
+    (0020,0032) DS "ImagePositionPatient" : (multiple values)
+      0001 [-133.23172333482\-163.04536053893\-80.336194515228] (50 bytes)
+      0002 [-133.23172333482\-163.04536053893\-79.336194515228] (50 bytes)
+      0003 [-133.23172333482\-163.04536053893\-78.336194515228] (50 bytes)
+      0004 [-133.23172333482\-163.04536053893\-77.336194515228] (50 bytes)
+
+The files are sorted by instance number, so the numbering sequence "0001, 0002, etc" will match the instance number unless the series is missing instances or has duplicated InstanceNumbers.
+
+It is important to note that "PixelData" will always be the final attribute that is printed, even if other attributes exist in the file.  This is because the DICOM parser used by dicomdump is designed to quickly skim the file, so it terminates when the PixelData element is encountered (unless encountered within a sequence).
+
+If only a few attributes are to be dumped, then their tags can be given with "-k" (the "-k" option can be repeated as many times as needed).  Tags can given in hexadecimal GGGG,EEEE format, or in text format as specified in the DICOM dictionary.  Alternately, the tags can be listed in a query file given with the "-q" option (one tag per line). Attributes nested within sequences can be specified by giving a tag path e.g. "-k Tag1/Tag2/Tag3".  Either a forward slash or a backslash can be used to separate the components of the path.
+
+    dicomdump -k SeriesInstanceUID -k Modality
+    
+    ==== /Volumes/Work/Data/Anonymized/IM-0001-46448928-0001.dcm ====
+    (0020,000E) UI "SeriesInstanceUID" : [1.3.12.2.1107.5.2.30.25490.2014011612063575738142168.0.0.0] (58 bytes)
+    (0008,0060) CS "Modality" : [MR] (2 bytes)
+
+For more information on the -k and -q options, see [[Command-Line Tools]].
 
 ## Sample output
 
@@ -38,9 +86,9 @@ can be used to separate the components of the path.
     (0008,0008) CS "ImageType" : [ORIGINAL\PRIMARY\SINGLE PLANE] (30 bytes)
     (0008,0016) UI "SOPClassUID" : [1.2.840.10008.5.1.4.1.1.12.1] {X-Ray Angiographic Image Storage} (28 bytes)
     (0008,0018) UI "SOPInstanceUID" : [999.999.1.19941016.083000.5.104] (32 bytes)
-    (0008,0020) DA "StudyDate" : [1994.10.16] (10 bytes)
-    (0008,0023) DA "ContentDate" : [1994.10.16] (10 bytes)
-    (0008,0030) TM "StudyTime" : [08:30:00] (8 bytes)
+    (0008,0020) DA "StudyDate" : [19941016] (10 bytes)
+    (0008,0023) DA "ContentDate" : [19941016] (10 bytes)
+    (0008,0030) TM "StudyTime" : [083000] (8 bytes)
     (0008,0060) CS "Modality" : [XA] (2 bytes)
     (0008,0070) LO "Manufacturer" : [Acme Products] (14 bytes)
     (0008,0080) LO "InstitutionName" : [Community Hospital] (18 bytes)
