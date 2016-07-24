@@ -25,12 +25,17 @@ This program will create a .csv file in accordance with the supplied query infor
 
 ## Details
 
-For each attribute to be extracted, the tag can be given with "-k", for example "-k PatientName=Smith^John".  The tags can specified with "-q query.txt" where each line of "query.txt" gives one attribute.  For detailed information on how to specify a query, see [[Command Line Tools]].
+For each attribute to be extracted, the tag can be given with "-k", for example "-k PatientName".  The attributes can also be specified with "-q query.txt" where each line of "query.txt" gives one attribute.  For detailed information on how to specify a query, see [[Command Line Tools]].
 
-The output file is formatted as follows, with one header line followed by the comma-separated, quote-enclosed values:
+The output file is formatted as follows, with one header line followed by the comma-separated, quote-enclosed values.  The following command searches the current directory:
+
+    dicomtocsv . -k PatientName -k PatientBirthDate -k PatientSex -k StudyDate -k StudyTime \
+        -k SeriesNumber -k SeriesDescription
 
     PatientName,PatientBirthDate,PatientSex,StudyDate,StudyTime,SeriesNumber,SeriesDescription
     "TEST^PATIENT","1936-07-03","M","2014-06-03","10:52:00","2","Cerebral  4.0  H31s"
+
+The order of the fields in the .csv file is the same as given on the command line.  If the command line repeats an attribute, then that field will still only be listed once, with its first appearance on the command line dictating the order in the .csv file.
 
 All output is given in utf-8, with conversion from the original character set to utf-8 if necessary.  If any value contains a quotation mark, the quotation mark will be doubled as per [RFC 4180](https://tools.ietf.org/html/rfc4180).  The file will use &lt;CR&gt;&lt;LF&gt; to end each line.
 
