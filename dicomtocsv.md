@@ -61,7 +61,7 @@ The default series-level query is as follows:
 
 The "NumberOfReferences" attribute will add a field for the number of files in the series.
 
-When using the "--image" option, the above query will be expanded with the following fields:
+When using the "--image" option, the above query will be expanded to include the following fields:
 
     # image-level information
     InstanceNumber
