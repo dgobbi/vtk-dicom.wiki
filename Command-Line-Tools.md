@@ -14,13 +14,15 @@ The tools dicomfind, dicompull, dicomtocsv, and dicomdump support the use of que
     dicomfind . -k Modality=MR -k ImageType=ORIGINAL
     dicomfind . -q query.txt
 
+Contents of "query.txt":
+
     # query.txt
     Modality=MR
     ImageType=ORIGINAL
 
-The "-k" and "-q" options can be mixed on the same command line, because the file supplied with "-q" is interpreted as a series of "-k" arguments.  The octothorpe "#" can be used to add comments to a query file.
+The "-k" and "-q" options can be mixed on the same command line, since the query file is interpreted as a series of "-k" arguments.  The octothorpe "#" can be used to add comments to a query file.
 
-Queries are always combined with a logical "and" operation, so the above query will only match files where Modality=MR and ImageType=ORIGINAL. 
+Queries are always combined with a logical "and" operation, so the above query will only match files where Modality=MR and ImageType=ORIGINAL.
 
 ### Syntax
 
