@@ -30,7 +30,7 @@ For each attribute to be extracted, the tag can be given with "-k", for example 
 The output file is formatted as follows, with one header line followed by the comma-separated, quote-enclosed values.
 
     PatientName,PatientBirthDate,PatientSex,StudyDate,StudyTime,SeriesNumber,SeriesDescription
-    "TEST^PATIENT","1936-07-03","M","2014-06-03","10:52:00","2","Cerebral  4.0  H31s"
+    "TEST^PATIENT","19360703","M","20140603","105200","2","Cerebral  4.0  H31s"
 
 The command to produce this output is as follows, which searches the current directory for DICOM files:
 
