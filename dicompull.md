@@ -43,7 +43,11 @@ The values are expected to be in ASCII, and any non-ASCII characters, non-graphi
 
 The files to be copied can be specified with search keys, which take the form "-k key=value" where keys can either use the standard names given in the DICOM dictionary, e.g. Modality or SeriesDescription, or can be in the form GGGG,EEEE with hexadecimal group and element values. The tags can also be listed in a query file with the "-q" option (one tag per line).  See [[Command Line Tools]] and the [[dicomfind]] documentation for more information on querying files.
 
-The "-u uids.txt" option can be used to provide a list of UIDs. Provide a file where the first line of the file is the key (e.g. SeriesInstanceUID) and the rest of the file provides the UIDs to match, one UID per line.
+The "-u uids.txt" option can be used to provide a list of UIDs. Provide a file where the first line of the file is the key (e.g. SeriesInstanceUID) and the rest of the file provides the UIDs to match, one UID per line:
+
+    SeriesInstanceUID
+    1.3.12.2.1107.5.2.30.25490.2014011612063575738142168
+    1.3.12.2.1107.5.2.30.25490.2014011612063575739234876
 
 ## See also
 
