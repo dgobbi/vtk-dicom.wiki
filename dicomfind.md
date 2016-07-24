@@ -34,7 +34,7 @@ This command can be used to locate DICOM files, and to optionally execute a comm
 
 The "-maxdepth", "-name", "-print", and "-print0" options work the same as for UNIX find.  Because "-print" is the default action, it is usually omitted unless you want to use it as a side-effect with "-exec".  Unlike UNIX find, there is no "-or" or "-and", and no grouping of options with parentheses.
 
-The "-image" option will not only match files that have PixelData, but will also match FloatPixelData and DoubleFloatPixelData.  Note that DICOMDIR files are considered to be indexes to other DICOM files, so they are never returned.  See below for additional information on DICOMDIR handling.
+The "-image" option will match files that have PixelData, and will also match FloatPixelData and DoubleFloatPixelData.  Note that DICOMDIR files are considered to be indexes to other DICOM files, so they are never returned.  See below for additional information on DICOMDIR handling.
 
 The "-exec" and "-execdir" arguments cause dicomfind to run the specified program on the found files. For example, to dump each file one would use "-exec dicomdump {} \;" where each instance of {} will be replaced by a found file, and ";" indicates the end of the args to dicomdump. Alternately, if "+" is used to end the args, then the program will be run on each DICOM series and {} will be replaced by all files in the series. The "-execdir" argument is similar, except that it runs the program from within the directory of the file (or files), and {} is replaced by just the filenames instead of with the full paths.
 
@@ -42,7 +42,7 @@ An example for finding all image files with Modality=MR in the current directory
 
     dicomfind . -k Modality=MR -image -exec gdcmconv --raw {} {} \;
 
-If the specified directory contains a DICOMDIR file, then dicomfind use the DICOMDIR file as an index for the files within that directory and its subdirectories.  This means than any files not listed in the DICOMDIR will be ignored.  The purpose is to accelerate the search of DICOM CDs.
+If the specified directory contains a DICOMDIR file, then dicomfind use the DICOMDIR file as an index for the files within that directory and its subdirectories, and any files not listed in the DICOMDIR will be ignored.  The purpose is to accelerate the search of DICOM CDs.  DICOMDIR files that are found in any subdirectories are ignored.
 
 An advanced feature that dicomfind shares with dicompull and dicomtocsv is that you can specify an OsiriX .sql file in place of a directory.  This will cause these programs to scan the OsiriX database for matching files.  Since the author of dicomfind has no documentation for the OsiriX database schema (which may change from one version of OsiriX to the next), this is an unsupported and highly experimental feature.
 
