@@ -38,7 +38,7 @@ The "-image" option will match files that have PixelData, and will also match Fl
 
 The "-exec" and "-execdir" arguments cause dicomfind to run the specified program on the found files. For example, to dump each file one would use "-exec dicomdump {} \;" where each instance of {} will be replaced by a found file, and ";" indicates the end of the args to dicomdump. Alternately, if "+" is used to end the args, then the program will be run on each DICOM series and {} will be replaced by all files in the series. The "-execdir" argument is similar, except that it runs the program from within the directory of the file (or files), and {} is replaced by just the filenames instead of with the full paths.
 
-An example for finding all image files with Modality=MR in the current directory or subdirectories, and running gdcmconv to decompress them in-place:
+An example for finding all image files with Modality=MR in the current directory or subdirectories, and running gdcmconv to decompress them in-place by using the file as both the input and the output for gdcmconv:
 
     dicomfind . -k Modality=MR -image -exec gdcmconv --raw {} {} \;
 
