@@ -32,7 +32,7 @@ The output file is formatted as follows, with one header line followed by the co
     PatientName,PatientBirthDate,PatientSex,StudyDate,StudyTime,SeriesNumber,SeriesDescription
     "TEST^PATIENT","1936-07-03","M","2014-06-03","10:52:00","2","Cerebral  4.0  H31s"
 
-The command to produce this output is as follows, which searches the current directory "." for DICOM files:
+The command to produce this output is as follows, which searches the current directory for DICOM files:
 
     dicomtocsv . -k PatientName -k PatientBirthDate -k PatientSex -k StudyDate -k StudyTime \
         -k SeriesNumber -k SeriesDescription
