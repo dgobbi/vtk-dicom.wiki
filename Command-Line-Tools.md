@@ -35,7 +35,7 @@ The general syntax for a query attribute is "Key=Value", though the "=Value" is 
     PatientName=                # ditto
     0008,0060=MR                # hexadecimal tag
 
-The key must always be either in hexadecimal, or as the "Keyword" given in Part 6, Table 6-1 of the DICOM standard.
+The key must be the "Keyword" given in Part 6, Table 6-1 of the DICOM standard, or given in hexadecimal.
 
 
 
