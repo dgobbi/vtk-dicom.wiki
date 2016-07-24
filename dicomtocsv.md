@@ -27,13 +27,15 @@ This program will create a .csv file in accordance with the supplied query infor
 
 For each attribute to be extracted, the tag can be given with "-k", for example "-k PatientName".  The attributes can also be specified with "-q query.txt" where each line of "query.txt" gives one attribute.  For detailed information on how to specify a query, see [[Command Line Tools]].
 
-The output file is formatted as follows, with one header line followed by the comma-separated, quote-enclosed values.  The following command searches the current directory:
-
-    dicomtocsv . -k PatientName -k PatientBirthDate -k PatientSex -k StudyDate -k StudyTime \
-        -k SeriesNumber -k SeriesDescription
+The output file is formatted as follows, with one header line followed by the comma-separated, quote-enclosed values.
 
     PatientName,PatientBirthDate,PatientSex,StudyDate,StudyTime,SeriesNumber,SeriesDescription
     "TEST^PATIENT","1936-07-03","M","2014-06-03","10:52:00","2","Cerebral  4.0  H31s"
+
+The command to produce this output is as follows, which searches the current directory "." for DICOM files:
+
+    dicomtocsv . -k PatientName -k PatientBirthDate -k PatientSex -k StudyDate -k StudyTime \
+        -k SeriesNumber -k SeriesDescription
 
 The order of the fields in the .csv file is the same as given on the command line.  If the command line repeats an attribute, then that field will still only be listed once, with its first appearance on the command line dictating the order in the .csv file.
 
