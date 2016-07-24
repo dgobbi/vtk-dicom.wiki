@@ -2,7 +2,7 @@ Copy DICOM files from a CD or a DICOM directory and write them to a new director
 
 ## Usage
 
-    dicompull [options] <directory> ...
+    dicompull [options] <input-dir> ... -o <output-format>
 
 ## Options
 
@@ -11,7 +11,7 @@ Copy DICOM files from a CD or a DICOM directory and write them to a new director
     -k tag=value    Provide an attribute to be queried and matched.
     -q <query.txt>  Provide a file to describe the find query.
     -u <uids.txt>   Provide a file that contains a list of UIDs.
-    -o <directory>  Directory to place the files into.
+    -o <directory>  Directory structure to fit the files into.
     -maxdepth n     Set the maximum directory depth.
     -name pattern   Set a pattern to match (with "*" or "?").
     -image          Restrict the search to files with PixelData.
@@ -26,16 +26,24 @@ Find DICOM files in one directory and copy them into a new directory structure. 
 
 ## Details
 
-The output directory given with "-o" can use DICOM attributes, by naming those attributes within curly braces. For example, consider "{PatientID}/{StudyDescription}/{SeriesDescription}-{SeriesNumber}" or something similar to produce a hierarchical directory structure. The attributes used in the path should be from the following list:
+The "-o" option can be provided with a format string that describes the output directory structure, for example:
+
+    dicompull /indir -o /outdir/{PatientID}/{StudyDescription}/{SeriesDescription}-{SeriesNumber}
+
+The format string consists of DICOM attribute names in curly braces, which will be replaced with the attributes values from the DICOM files.  The files themselves are written to the directory with names of the format "IM-SSSS-TTTT.dcm" where SSSS is the series number and TTTT is the image number.
+
+Only a short list of attributes are permitted in the format string:
 
     PatientID, PatientName, PatientBirthDate, PatientSex
     StudyID, StudyDescription, StudyDate, StudyTime, StudyInstanceUID
     SeriesNumber, SeriesDescription, SeriesInstanceUID
     Modality, AccessionNumber
 
-The files to be copied are specified with search keys, which take the form "-k key=value" where keys can either use the standard names given in the DICOM dictionary, e.g. Modality or SeriesDescription, or can be in the form GGGG,EEEE with hexadecimal group and element values. The tags can also be listed in a query file with the "-q" option (one tag per line). Private tags should be preceded by the private dictionary name in square brackets.
-The values used for "-k key=value" can use the wildcards \* and ?, and can also use date ranges of the form "19990103-19990105".
-The "-u" option can be used to provide a list of UIDs. Provide a file where the first line of the file is the key (e.g. SeriesInstanceUID) and the rest of the file is the UIDs to match, one UID per line.
+The values are expected to be in ASCII, and any non-ASCII characters, non-graphical characters, or punctuation will be replaced with an underscore when the directory structure is created.
+
+The files to be copied can be specified with search keys, which take the form "-k key=value" where keys can either use the standard names given in the DICOM dictionary, e.g. Modality or SeriesDescription, or can be in the form GGGG,EEEE with hexadecimal group and element values. The tags can also be listed in a query file with the "-q" option (one tag per line).  See [[Command Line Tools]] and the [[dicomfind]] documentation for more information on querying files.
+
+The "-u uids.txt" option can be used to provide a list of UIDs. Provide a file where the first line of the file is the key (e.g. SeriesInstanceUID) and the rest of the file provides the UIDs to match, one UID per line.
 
 ## See also
 
