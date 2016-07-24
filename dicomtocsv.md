@@ -36,6 +36,8 @@ All output is given in utf-8, with conversion from the original character set to
 
 By default, the .csv file will provide one record per series, but with the "--image" option it will provide a record for every file.  Similarly, the "--study" option will only provide one record per study.  The records are sorted first by patient, then by date, and finally by instance number.
 
+The use of "-o" to give the name of the output file is optional.  If no output file is given, then the output will be written to stdout.  However, one advantage of using "-o" to specify the output file is that this allows dicomtocsv to print progress information to the terminal, which is useful during a long scan.  This progress information can be turned off with the "--silent" option.
+
 The default series-level query is as follows:
 
     # patient-level information
