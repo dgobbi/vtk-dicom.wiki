@@ -12,9 +12,9 @@ Scan a directory tree for DICOM files, and print the metadata in a format usable
     -o <data.csv>    Provide a file for the query results.
     --first-nonzero  Search series for first nonzero value of each key.
     --directory-only Use directory scan only, do not re-scan files.
-    --study          Print one row for each study.
-    --series         Print one row for each series (default).
-    --image          Print one row for each image.
+    --study          Print one record for each study.
+    --series         Print one record for each series (default).
+    --image          Print one record for each image.
     --silent         Do not report any progress information.
     --help           Print a brief help message.
     --version        Print the software version.
