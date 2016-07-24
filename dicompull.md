@@ -28,7 +28,7 @@ Find DICOM files in one directory and copy them into a new directory structure. 
 
 The "-o" option can be provided with a format string that describes the output directory structure, for example:
 
-    dicompull /indir -o /outdir/{PatientID}/{StudyDescription}/{SeriesDescription}-{SeriesNumber}
+    dicompull /indir -o /outdir/{PatientID}/{StudyDate}-{StudyID}/{SeriesNumber}
 
 The format string consists of DICOM attribute names in curly braces, which will be replaced with the attributes values from the DICOM files.  The files themselves are written to the directory with names of the format "IM-SSSS-TTTT.dcm" where SSSS is the series number and TTTT is the image number.
 
