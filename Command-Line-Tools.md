@@ -9,7 +9,7 @@ The following command-line tools are provided:
 
 ## Query options
 
-The tools dicomfind, dicompull, dicomtocsv, and dicomdump support the use of queries via the "-k" and "-q" options.  These options support a unified syntax for supplying attributes to be used in a query.  The following two calls to dicomfind are equivalent, given the following contents of "query.txt":
+The tools dicomfind, dicompull, dicomtocsv, and dicomdump support the use of queries via the "-k" and "-q" options.  These options provide a unified syntax for supplying attributes to be used in a query.  The following two calls to dicomfind are equivalent, given the following contents of "query.txt":
 
     dicomfind . -k Modality=MR -k ImageType=ORIGINAL
     dicomfind . -q query.txt
@@ -19,3 +19,21 @@ The tools dicomfind, dicompull, dicomtocsv, and dicomdump support the use of que
     ImageType=ORIGINAL
 
 The "-k" and "-q" options can be mixed on the same command line, because the file supplied with "-q" is interpreted as a series of "-k" arguments.  The octothorpe "#" can be used to add comments to a query file.
+
+Queries are always combined with a logical "and" operation, so the above query will only match files where Modality=MR and ImageType=ORIGINAL. 
+
+### Syntax
+
+The general syntax for a query attribute is "Key=Value", though the "=Value" is optional.  If no value is given, then the attribute is simply used as a hint that programs like dicomtocsv should return information about the attribute.  Some other examples of query syntax are as follows:
+
+    SeriesDescription="*T1*"    # value in quotes, with wildcards (quotes are optional)
+    SeriesDate=2011-2014        # date range (ranges are inclusive)
+    PatientName="Smith^John"    # name (for names, matching is case-insensitive)
+    PatientName                 # universal match (always matches)
+    PatientName=                # ditto
+    0008,0060=MR                # hexadecimal tag
+
+The key must always be either in hexadecimal, or as the name given in Part 6 of the DICOM standard.
+
+
+
