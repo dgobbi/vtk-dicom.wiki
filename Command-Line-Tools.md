@@ -39,5 +39,9 @@ The key must be the "Keyword" given in Part 6, Table 6-1 of the DICOM standard, 
 
     SeriesDescription="DTI ""31"""  # DTI "31"
 
+The backslash is not used as an escape character, because it is used in DICOM as a value separator:
+
+    ImageType=ORIGINAL\PRIMARY      # two values: ORIGINAL and PRIMARY
+
 As indicated by all these samples, "#" can be used to begin a comment, but it must be preceded by a space unless it appears at the beginning of the line.
 
