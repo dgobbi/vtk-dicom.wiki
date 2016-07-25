@@ -20,7 +20,7 @@ Contents of "query.txt":
     Modality=MR
     ImageType=ORIGINAL
 
-The "-k" and "-q" options can be mixed on the same command line, since the query file is interpreted as a series of "-k" arguments.  The octothorpe "#" can be used to add comments to a query file.
+The "-k" and "-q" options can be mixed on the same command line, since the query file is interpreted as a series of "-k" arguments.
 
 Queries are always combined with a logical "and" operation, so the above query will only match files where Modality=MR and ImageType=ORIGINAL.
 
@@ -35,7 +35,9 @@ The general syntax for a query attribute is "Key=Value", though the "=Value" is 
     PatientName=                # ditto
     0008,0060=MR                # hexadecimal tag
 
-The key must be the "Keyword" given in Part 6, Table 6-1 of the DICOM standard, or given in hexadecimal.
+The key must be the "Keyword" given in Part 6, Table 6-1 of the DICOM standard, or given in hexadecimal.  Double-quotes around the value are optional, unless the value contains spaces, in which case the quotes are mandatory.  A quote can be escaped by using two quote characters:
 
+    SeriesDescription="DTI ""31"""  # DTI "31"
 
+As indicated by all these samples, "#" can be used to begin a comment, but it must be preceded by a space unless it appears at the beginning of the line.
 
