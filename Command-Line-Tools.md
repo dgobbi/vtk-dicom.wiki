@@ -26,7 +26,7 @@ Queries are always combined with a logical "and" operation, so the above query w
 
 ### Syntax
 
-The general syntax for a query attribute is "Key=Value", though the "=Value" is optional.  If no value is given, then the attribute is simply used as a hint that programs like dicomtocsv should return information about the attribute.  Some examples of query syntax are as follows:
+The general syntax for a query attribute is "Key=Value", though the "Value" is optional.  If no value is given, then the attribute is simply used as a hint that programs like dicomtocsv should return information about the attribute.  Some examples of query syntax are as follows:
 
     SeriesDescription="*T1*"    # value in quotes, with wildcards (quotes are optional)
     SeriesDate=2011-2014        # date range (ranges are inclusive)
