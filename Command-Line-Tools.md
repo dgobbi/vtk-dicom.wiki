@@ -55,9 +55,9 @@ As indicated by all these samples, "#" can be used to begin a comment, but it mu
 
 Private elements must be identified not only by their tag, but also by the value of the associated creator element.  As well, the VR for private tags should be given explicitly:
 
-    [GEMS_ACQU_01]0019,1084:DS # PeakSAR private tag with VR of DS
+    [GEMS_ACQU_01]0019,0084:DS # PeakSAR private tag with VR of DS
 
-The creator value appears first in square brackets, to identify the private dictionary.  The tag and the VR follow, with an optional "=" followed by a value for matching.
+The creator value appears first in square brackets, to identify the private dictionary.  The tag and the VR follow, with an optional "=" followed by a value for matching.  The first two digits of the element number (0084 in the example above) should be set to zero, since they are ignored.
 
 ### Matching
 
