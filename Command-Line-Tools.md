@@ -43,5 +43,38 @@ The backslash is not used as an escape character, because it is used in DICOM as
 
     ImageType=ORIGINAL\PRIMARY      # two values: ORIGINAL and PRIMARY
 
+A backslash can also be used to specify a tag path for nested data elements:
+
+    # these are equivalent
+    0040,0260\0008,0100
+    PerformedProtocolCodeSequence\CodeValue
+
 As indicated by all these samples, "#" can be used to begin a comment, but it must be preceded by a space unless it appears at the beginning of the line.
+
+### Private element syntax
+
+Private elements must be identified not only by their tag, but also by the value of the associated creator element.  As well, the VR for private tags should be given explicitly:
+
+    [GEMS_ACQU_01]0019,1084:DS # PeakSAR private tag with VR of DS
+
+The creator value appears first in square brackets, to identify the private dictionary.  The tag and the VR follow, with an optional "=" followed by a value for matching.
+
+### Matching
+
+When query attributes are given a value, then the command-line tools will only return information for files whose attributes match the query.  The following matching rules are used:
+
+Date, Time, and DateTime attributes can specify a range by using a hyphen.  For dates, the month and day are optional.  For times, the minutes and seconds are optional.
+
+    StudyDate=2004               # match all dates in 2004
+    StudyDate=20040130-20040215  # dates from Jan 30, 2004 to Feb 15, 2004 inclusive
+
+Non-numerical text attributes can be matched with a wildcard string, where "*" and "?" are the wildcards. If no wildcards are present, the match must be exact.  All text matching is done in utf-8 (non-utf8 text is converted to utf8 for matching).
+
+Patient name matching is case-insensitive, with "^" as the separator.  You can provide as many or as few parts of the name as desired, and can include wildcards.
+
+If the query provides a multi-valued attribute, then in the file the attribute must have those same values in the same order.  For example,
+
+    ImageType=ORIGINAL\AXIAL   # will match ORIGINAL\PRIMARY\AXIAL
+
+UID matching is an exception to this rule.  If a UI attribute is given in the query with multiple values, then a match will be generated if one of those values matches the file.
 
