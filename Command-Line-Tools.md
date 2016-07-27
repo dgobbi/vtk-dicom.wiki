@@ -70,7 +70,7 @@ Date, Time, and DateTime attributes can specify a range by using a hyphen.  For 
 
 Non-numerical text attributes can be matched with a wildcard string, where "*" and "?" are the wildcards. If no wildcards are present, the match must be exact.  All text matching is done in utf-8 (non-utf8 text is converted to utf8 for matching).
 
-Patient name matching is case-insensitive, with "^" as the separator.  You can provide as many or as few parts of the name as desired, and can include wildcards.
+Name matching is case-insensitive, with "^" as the component separator.  You can provide as many or as few parts of the name as desired, and can include wildcards.
 
 If the query provides a multi-valued attribute, then in the file the attribute must have those same values in the same order.  For example,
 
