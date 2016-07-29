@@ -7,6 +7,12 @@ The following command-line tools are provided:
 * [[dicomtonifti]] converts DICOM files to NIfTI format
 * [[niftitodicom]] converts NIfTI files to DICOM
 
+## Unicode support
+
+All arguments (including filenames) to these command-line tools are expected to be in Unicode, and all input/output text is utf-8. On UNIX and Linux, this implies the use of a utf-8 locale.
+
+For example, when dicomdump or dicomtocsv are used to display the contents of a DICOM data element that supports character-set encoding, the SpecificCharacterSet attribute is used to convert the text to utf-8 prior to display.
+
 ## Query options
 
 The tools dicomfind, dicompull, dicomtocsv, and dicomdump support the use of queries via the "-k" and "-q" options.  These options provide a unified syntax for supplying attributes to be used in a query.  The following two calls to dicomfind are equivalent, given the following contents of "query.txt":
