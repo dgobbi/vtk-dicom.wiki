@@ -8,6 +8,14 @@ The following command-line tools are provided:
 * [[dicomtonifti]] converts DICOM files to NIfTI format
 * [[niftitodicom]] converts NIfTI files to DICOM
 
+## Download
+
+These tools can be downloaded from [https://github.com/dgobbi/vtk-dicom/releases], which provides pre-built binaries for several operating systems.
+
+They are also available in the vtk-dicom-tools package on Ubuntu and Debian Linux:
+
+    sudo apt-get install vtk-dicom-tools
+
 ## Unicode support
 
 All arguments (including filenames) to these command-line tools are expected to be in Unicode, and all input/output text is utf-8. On UNIX and Linux, this implies the use of a utf-8 locale.  On Windows, the console automatically converts the local encoding to unicode.
