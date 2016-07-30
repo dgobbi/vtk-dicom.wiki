@@ -10,7 +10,7 @@ The following command-line tools are provided:
 
 ## Download
 
-These tools can be downloaded from [https://github.com/dgobbi/vtk-dicom/releases], which provides pre-built binaries for several operating systems.
+These tools can be downloaded from [https://github.com/dgobbi/vtk-dicom/releases](https://github.com/dgobbi/vtk-dicom/releases), which provides pre-built binaries for several operating systems.
 
 They are also available in the vtk-dicom-tools package on Ubuntu and Debian Linux:
 
