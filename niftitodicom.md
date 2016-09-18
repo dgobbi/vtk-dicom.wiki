@@ -14,7 +14,7 @@ Generate a DICOM series from a NIfTI file.
     --coronal               Produce coronal slices.
     --sagittal              Produce sagittal slices.
     --series-description    Textual description of the series.
-    --series-number         The series number ot use.
+    --series-number         The series number to use.
     --modality              The modality: MR or CT or SC.
     --uid-prefix            A DICOM uid prefix (optional).
     --version               Print the version and exit.
