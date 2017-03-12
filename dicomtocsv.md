@@ -13,6 +13,8 @@ Scan a directory tree for DICOM files, and print the metadata in a format usable
     --first-nonzero   Search series for first nonzero value of each key.
     --directory-only  Use directory scan only, do not re-scan files.
     --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
+    --images-only     Only list files that have PixelData or equivalent.
+    --noheader        Do not print the csv header.
     --study           Print one record for each study.
     --series          Print one record for each series (default).
     --image           Print one record for each image.
