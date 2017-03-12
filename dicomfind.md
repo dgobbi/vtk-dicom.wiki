@@ -6,23 +6,24 @@ Search a directory tree for DICOM files
 
 ## Options
 
-      -L              Follow symbolic links (default).
-      -P              Do not follow symbolic links.
-      -k tag=value    Provide an attribute to be queried and matched.
-      -q <query.txt>  Provide a file to describe the find query.
-      -u <uids.txt>   Provide a file that contains a list of UIDs.
-      -maxdepth n     Set the maximum directory depth.
-      -name pattern   Set a pattern to match (with "*" or "?").
-      -image          Restrict the search to files with PixelData.
-      -series         Find all files in series if even one file matches.
-      -print          Print the filenames of all matched files (default).
-      -print0         Print the filenames with terminating null, for xargs.
-      -exec ... +     Execute the given command for every series matched.
-      -exec ... \;    Execute the given command for every file matched.
-      -execdir ... +  Go to directory and execute command on every series.
-      -execdir ... \; Go to directory and execute command on every file.
-      --help          Print a brief help message.
-      --version       Print the software version.
+      -L                Follow symbolic links (default).
+      -P                Do not follow symbolic links.
+      -k tag=value      Provide an attribute to be queried and matched.
+      -q <query.txt>    Provide a file to describe the find query.
+      -u <uids.txt>     Provide a file that contains a list of UIDs.
+      -maxdepth n       Set the maximum directory depth.
+      -name pattern     Set a pattern to match (with "*" or "?").
+      -image            Restrict the search to files with PixelData.
+      -series           Find all files in series if even one file matches.
+      -print            Print the filenames of all matched files (default).
+      -print0           Print the filenames with terminating null, for xargs.
+      -exec ... +       Execute the given command for every series matched.
+      -exec ... \;      Execute the given command for every file matched.
+      -execdir ... +    Go to directory and execute command on every series.
+      -execdir ... \;   Go to directory and execute command on every file.
+      --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
+      --help            Print a brief help message.
+      --version         Print the software version.
 
 The backslash before ';' is required when using dicomfind in a UNIX shell, because the semicolon is a special character.  The semicolon is used here because it is also used in the UNIX find command.
 
