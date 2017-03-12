@@ -6,19 +6,20 @@ Copy DICOM files from a CD or a DICOM directory and write them to a new director
 
 ## Options
 
-    -L              Follow symbolic links (default).
-    -P              Do not follow symbolic links.
-    -k tag=value    Provide an attribute to be queried and matched.
-    -q <query.txt>  Provide a file to describe the find query.
-    -u <uids.txt>   Provide a file that contains a list of UIDs.
-    -o <directory>  Directory structure to fit the files into.
-    -maxdepth n     Set the maximum directory depth.
-    -name pattern   Set a pattern to match (with "*" or "?").
-    -image          Restrict the search to files with PixelData.
-    -series         Find all files in series if even one file matches.
-    --silent        Do not report any progress information.
-    --help          Print a brief help message.
-    --version       Print the software version.
+    -L                Follow symbolic links (default).
+    -P                Do not follow symbolic links.
+    -k tag=value      Provide an attribute to be queried and matched.
+    -q <query.txt>    Provide a file to describe the find query.
+    -u <uids.txt>     Provide a file that contains a list of UIDs.
+    -o <directory>    Directory structure to fit the files into.
+    -maxdepth n       Set the maximum directory depth.
+    -name pattern     Set a pattern to match (with "*" or "?").
+    -image            Restrict the search to files with PixelData.
+    -series           Find all files in series if even one file matches.
+    --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
+    --silent          Do not report any progress information.
+    --help            Print a brief help message.
+    --version         Print the software version.
 
 ## Description
 
