@@ -6,18 +6,19 @@ Scan a directory tree for DICOM files, and print the metadata in a format usable
 
 ## Options
 
-    -k tag=value     Provide a key to be queried and matched.
-    -q <query.txt>   Provide a file to describe the find query.
-    -u <uids.txt>    Provide a file that contains a list of UIDs.
-    -o <data.csv>    Provide a file for the query results.
-    --first-nonzero  Search series for first nonzero value of each key.
-    --directory-only Use directory scan only, do not re-scan files.
-    --study          Print one record for each study.
-    --series         Print one record for each series (default).
-    --image          Print one record for each image.
-    --silent         Do not report any progress information.
-    --help           Print a brief help message.
-    --version        Print the software version.
+    -k tag=value      Provide a key to be queried and matched.
+    -q <query.txt>    Provide a file to describe the find query.
+    -u <uids.txt>     Provide a file that contains a list of UIDs.
+    -o <data.csv>     Provide a file for the query results.
+    --first-nonzero   Search series for first nonzero value of each key.
+    --directory-only  Use directory scan only, do not re-scan files.
+    --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
+    --study           Print one record for each study.
+    --series          Print one record for each series (default).
+    --image           Print one record for each image.
+    --silent          Do not report any progress information.
+    --help            Print a brief help message.
+    --version         Print the software version.
 
 ## Description
 
