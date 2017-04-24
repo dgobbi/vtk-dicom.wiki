@@ -8,6 +8,7 @@ Dump the metadata from a DICOM series as text.
 
     -k tag          Provide a key to be printed.
     -q <query.txt>  Provide a file that lists which elements to print.
+    --charset <cs>  Charset to use if SpecificCharacterSet is missing.
     --help          Print a brief help message.
     --version       Print the software version.
 
