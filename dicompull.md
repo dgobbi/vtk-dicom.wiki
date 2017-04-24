@@ -17,6 +17,7 @@ Copy DICOM files from a CD or a DICOM directory and write them to a new director
     -image            Restrict the search to files with PixelData.
     -series           Find all files in series if even one file matches.
     --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
+    --charset <cs>    Charset to use if SpecificCharacterSet is missing.
     --silent          Do not report any progress information.
     --help            Print a brief help message.
     --version         Print the software version.
