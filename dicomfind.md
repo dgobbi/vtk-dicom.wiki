@@ -22,6 +22,7 @@ Search a directory tree for DICOM files
       -execdir ... +    Go to directory and execute command on every series.
       -execdir ... \;   Go to directory and execute command on every file.
       --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
+      --charset <cs>    Charset to use if SpecificCharacterSet is missing.
       --help            Print a brief help message.
       --version         Print the software version.
 
