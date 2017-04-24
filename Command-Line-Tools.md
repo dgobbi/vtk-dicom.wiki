@@ -36,6 +36,7 @@ If the files are missing the SpecificCharacterSet attribute, you can use the "--
     latin5        iso-8859-9 iso-ir-148
     tis-620       iso-8859-11 iso-ir-166
     latin9        iso-8859-15 iso-ir-203
+    utf-8         iso-ir-192
     jis_x0201     iso-ir-13 iso-ir-14
     iso-2022-jp   iso-ir-87
     shift-jis     ms932 windows-31j
