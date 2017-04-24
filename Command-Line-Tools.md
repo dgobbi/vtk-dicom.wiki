@@ -24,7 +24,6 @@ For example, when dicomdump or dicomtocsv are used to display the contents of a 
 
 If the files are missing the SpecificCharacterSet attribute, you can use the "--charset" option to set the file encoding.  The following is a table of the available encodings:
 
-    iso-2022      (generic iso-2022 decoding)
     ascii         us-ascii iso-646-us iso-ir-6
     latin1        iso-8859-1 iso-ir-100
     latin2        iso-8859-2 iso-ir-101
@@ -38,6 +37,7 @@ If the files are missing the SpecificCharacterSet attribute, you can use the "--
     tis-620       iso-8859-11 iso-ir-166
     latin9        iso-8859-15 iso-ir-203
     utf-8         iso-ir-192
+    iso-2022      (generic iso-2022 decoding)
     jis_x0201     iso-ir-13 iso-ir-14
     iso-2022-jp   iso-ir-87
     shift-jis     ms932 windows-31j
