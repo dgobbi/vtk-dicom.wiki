@@ -22,6 +22,35 @@ All arguments (including filenames) to these command-line tools are expected to 
 
 For example, when dicomdump or dicomtocsv are used to display the contents of a DICOM data element that supports character-set encoding, the SpecificCharacterSet attribute is used to convert the text to utf-8 prior to display.
 
+If the files are missing the SpecificCharacterSet attribute, you can use the "--charset" option to set the file encoding.  The following is a table of the available encodings:
+
+    ascii         us-ascii iso-646-us iso-ir-6
+    latin1        iso-8859-1 iso-ir-100
+    latin2        iso-8859-2 iso-ir-101
+    latin3        iso-8859-3 iso-ir-109
+    latin4        iso-8859-4 iso-ir-110
+    cyrillic      iso-8859-5 iso-ir-144
+    arabic        iso-8859-6 iso-ir-127
+    greek         iso-8859-7 iso-ir-126
+    hebrew        iso-8859-8 iso-ir-138
+    latin5        iso-8859-9 iso-ir-148
+    tis-620       iso-8859-11 iso-ir-166
+    latin9        iso-8859-15 iso-ir-203
+    jis_x0201     iso-ir-13 iso-ir-14
+    iso-2022-jp   iso-ir-87
+    shift-jis     ms932 windows-31j
+    korean        euc-kr windows-949 iso-ir-149
+    chinese       gbk
+    gb2312        iso-ir-58
+    gb18030
+    big5
+    cp1250
+    cp1251
+    cp1252
+    cp1253
+    cp1254
+    cp1255
+
 ## Query options
 
 The tools dicomfind, dicompull, dicomtocsv, and dicomdump support the use of queries via the "-k" and "-q" options.  These options provide a unified syntax for supplying attributes to be used in a query.  The following two calls to dicomfind are equivalent, given the following contents of "query.txt":
