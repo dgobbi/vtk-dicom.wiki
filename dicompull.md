@@ -34,13 +34,6 @@ The "-o" option can be provided with a format string that describes the output d
 
 The format string consists of DICOM attribute names in curly braces, which will be replaced with the attributes values from the DICOM files.  The files themselves are written to the directory with names of the format "IM-SSSS-TTTT.dcm" where SSSS is the series number and TTTT is the image number.
 
-Only a short list of attributes are permitted in the format string:
-
-    PatientID, PatientName, PatientBirthDate, PatientSex
-    StudyID, StudyDescription, StudyDate, StudyTime, StudyInstanceUID
-    SeriesNumber, SeriesDescription, SeriesInstanceUID
-    Modality, AccessionNumber
-
 The values are expected to be in ASCII, and any non-ASCII characters, non-graphical characters, or punctuation will be replaced with an underscore when the directory structure is created.
 
 The files to be copied can be specified with search keys, which take the form "-k key=value" where keys can either use the standard names given in the DICOM dictionary, e.g. Modality or SeriesDescription, or can be in the form GGGG,EEEE with hexadecimal group and element values. The tags can also be listed in a query file with the "-q" option (one tag per line).  See [[Command Line Tools]] and the [[dicomfind]] documentation for more information on querying files.
