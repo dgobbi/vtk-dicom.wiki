@@ -11,6 +11,9 @@ Scan a directory tree for DICOM files, and print the metadata in a format usable
     -u <uids.txt>     Provide a file that contains a list of UIDs.
     -o <data.csv>     Provide a file for the query results.
     --first-nonzero   Search series for first nonzero value of each key.
+    --all-unique      Report all unique values within each series.
+    --min-value       Report the minimum value within each series.
+    --max-value       Report the maximum value within each series.
     --directory-only  Use directory scan only, do not re-scan files.
     --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
     --charset <cs>    Charset to use if SpecificCharacterSet is missing.
