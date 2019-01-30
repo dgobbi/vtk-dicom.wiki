@@ -44,7 +44,7 @@ An example for finding all image files with Modality=MR in the current directory
 
     dicomfind . -k Modality=MR -image -exec gdcmconv --raw {} {} \;
 
-If the specified directory contains a DICOMDIR file, then dicomfind use the DICOMDIR file as an index for the files within that directory and its subdirectories, and any files not listed in the DICOMDIR will be ignored.  The purpose is to accelerate the search of DICOM CDs.  DICOMDIR files that are found in any subdirectories are ignored.
+If the specified directory contains a DICOMDIR file, then dicomfind will use the DICOMDIR file as an index for the files within that directory and its subdirectories, and any files not listed in the DICOMDIR will be ignored.  The purpose is to accelerate the search of DICOM CDs.  DICOMDIR files that are found in any subdirectories are ignored.
 
 An advanced feature that dicomfind shares with dicompull and dicomtocsv is that you can specify an OsiriX Database.sql file in place of a directory.  This will cause these programs to scan the OsiriX database for matching files.  Since the author of dicomfind has no documentation for the OsiriX database schema (which may change from one version of OsiriX to the next), this is an unsupported and highly experimental feature.
 
