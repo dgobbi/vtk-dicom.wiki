@@ -14,6 +14,7 @@ Convert DICOM images to NIfTI format.
     -s --silent             Do not echo output filenames.
     -v --verbose            Verbose error reporting.
     -L --follow-symlinks    Follow symbolic links when recursing.
+    --descrip <text>        Set the NIFTI descrip field to <text>.
     --fsl                   Format axial image for use in FSL.
     --reformat-to-axial     Reformat the image into axial orientation.
     --no-slice-reordering   Never reorder the slices.
@@ -24,7 +25,6 @@ Convert DICOM images to NIfTI format.
     --no-sform              Don't include an sform in the NIFTI file.
     --version               Print the version and exit.
     --volume N              Set the volume to output (starts at 0).
-    --build-version         Print source and build version.
     --help                  Documentation for dicomtonifti.
 
 ## Description
