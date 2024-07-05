@@ -38,7 +38,10 @@ The "value" is printed in square brackets. To support international files, text 
     [Saskatoon]               typical text value
     [ORIGINAL\PRIMARY]        multiple values, separated by backslash
     [This value is long ...]  long value
-    [...]                     unprintable value, such as OB, OW, etc.
+    [...]                     bulk data value, such as OB, OW, etc.
+    [Line 1\015\012Line2]     special characters like <CR><NL> as octal codes
+
+The use of octal codes is explained below.[\[1\]](#octal)
 
 For UI values, if the UID is part of the DICOM standard (Part 6), then the meaning is provided in curly braces:
 
@@ -73,6 +76,11 @@ If only a few attributes are to be dumped, then their tags can be given with "-k
     (0008,0060) CS "Modality" : [MR] (2 bytes)
 
 For more information on the -k and -q options, see [[Command Line Tools]].
+
+<a name="octal">1</a>: Any bytes that are not part of a printable character are printed with a backslash followed by an octal code.
+For example, control characters like <CR>, <NL>, and <FF> are printed as `\015`, `\012`, and `\014` respectively.
+In well-formed DICOM data, these characters are only present when the VR is ST, LT, and UT.  For these VRs, when
+dicomdump prints `\134` (octal for backslash), this indicates that a backslash was present in the original text.
 
 ## Sample output
 
