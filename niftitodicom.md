@@ -18,7 +18,6 @@ Generate a DICOM series from a NIfTI file.
     --modality              The modality: MR or CT or SC.
     --uid-prefix            A DICOM uid prefix (optional).
     --version               Print the version and exit.
-    --build-version         Print source and build version.
     --help                  Documentation for niftitodicom.
 
 ## Description
