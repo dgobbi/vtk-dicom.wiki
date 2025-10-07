@@ -6,22 +6,24 @@ Scan a directory tree for DICOM files, and print the metadata in a format usable
 
 ## Options
 
-    -k tag=value      Provide a key to be queried and matched.
+    -k tag=value      Provide a tag or key to be queried and matched.
     -q <query.txt>    Provide a file to describe the find query.
     -u <uids.txt>     Provide a file that contains a list of UIDs.
     -o <data.csv>     Provide a file for the query results.
+    -maxdepth n       Set the maximum directory depth for search.
+    --default         Add to default query instead of replacing it.
     --first-nonzero   Search series for first nonzero value of each key.
     --all-unique      Report all unique values within each series.
     --min-value       Report the minimum value within each series.
     --max-value       Report the maximum value within each series.
-    --directory-only  Use directory scan only, do not re-scan files.
+    --directory-only  Do not scan files if DICOMDIR is present.
     --ignore-dicomdir Ignore the DICOMDIR file even if it is present.
     --charset <cs>    Charset to use if SpecificCharacterSet is missing.
     --images-only     Only list files that have PixelData or equivalent.
     --noheader        Do not print the csv header.
-    --study           Print one record for each study.
-    --series          Print one record for each series (default).
-    --image           Print one record for each image.
+    --study           Print one row for each study.
+    --series          Print one row for each series (default).
+    --image           Print one row for each image.
     --silent          Do not report any progress information.
     --help            Print a brief help message.
     --version         Print the software version.
