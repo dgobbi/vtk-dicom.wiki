@@ -52,7 +52,7 @@ By default, the .csv file will provide one record per series, but with the "--im
 
 The use of "-o" to give the name of the output file is optional.  If no output file is given, then the output will be written to stdout.  However, one advantage of using "-o" to specify the output file is that this allows dicomtocsv to print progress information to the terminal, which is useful during a long scan.  This progress information can be turned off with the "--silent" option.
 
-The default series-level query is as follows:
+The default series-level query is as follows.  To use this default set along with additional queries (via "-k"), insert "--default" into the dicomtocsv command line.
 
     # patient-level information
     PatientName
