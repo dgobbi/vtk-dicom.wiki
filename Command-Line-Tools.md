@@ -40,13 +40,13 @@ The following arguments can be used with the "--charset" option to select variou
     latin9        iso-8859-15 iso-ir-203
     utf-8         iso-ir-192
     jis_x0201     iso-ir-13 iso-ir-14
-    iso-2022-jp   iso-ir-87
+    iso-2022-jp   iso-ir-87 (also decodes iso-ir-13 and iso-ir-159)
     korean        euc-kr windows-949 iso-ir-149
     chinese       gbk
     gb18030       (uses gb18030:2022)
     gb2312        iso-ir-58
 
-The following can also be used, for data sets using character sets not specified in the DICOM standard:
+The following can also be used with "--charset", for files using character sets not specified in the DICOM standard:
 
     iso-2022 (generic iso-2022 decoding)
     shift-jis (aka windows-31j, ms932)
