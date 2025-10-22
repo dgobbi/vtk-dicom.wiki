@@ -16,13 +16,15 @@ They are also available in the vtk-dicom-tools package on Ubuntu and Debian Linu
 
     sudo apt-get install vtk-dicom-tools
 
-## Unicode support
+## Character set support
 
 All arguments (including filenames) to these command-line tools are expected to be in Unicode, and all input/output text is utf-8. On UNIX and Linux, this implies the use of a utf-8 locale.  On Windows, the console automatically converts the local encoding to unicode.
 
 For example, when dicomdump or dicomtocsv are used to display the contents of a DICOM data element that supports character-set encoding, the SpecificCharacterSet attribute is used to convert the text to utf-8 prior to display.
 
-If the files are missing the SpecificCharacterSet attribute, you can use the "--charset" option to set the file encoding.  The following is a table of the available encodings:
+If the files are missing the SpecificCharacterSet attribute, you can use the "--charset" option to set the file encoding.  This will not override the SpecificCharacterSet attribute if it is present.
+
+The following arguments can be used with the "--charset" option to select various DICOM character sets:
 
     ascii         us-ascii iso-646-us iso-ir-6
     latin1        iso-8859-1 iso-ir-100
@@ -37,21 +39,21 @@ If the files are missing the SpecificCharacterSet attribute, you can use the "--
     tis-620       iso-8859-11 iso-ir-166
     latin9        iso-8859-15 iso-ir-203
     utf-8         iso-ir-192
-    iso-2022      (generic iso-2022 decoding)
     jis_x0201     iso-ir-13 iso-ir-14
     iso-2022-jp   iso-ir-87
-    shift-jis     ms932 windows-31j
     korean        euc-kr windows-949 iso-ir-149
     chinese       gbk
+    gb18030       (uses gb18030:2022)
     gb2312        iso-ir-58
-    gb18030
-    big5
-    cp1250
-    cp1251
-    cp1252
-    cp1253
-    cp1254
-    cp1255
+
+The following can also be used, for data sets using character sets not specified in the DICOM standard:
+
+    iso-2022 (generic iso-2022 decoding)
+    shift-jis (aka windows-31j, ms932)
+    big5 (an encoding for traditional Chinese)
+    koi8-u (a cyrillic character set)
+    latin6, latin7, latin8, latin10 (from iso-8859)
+    cp1250 through cp1258 (MS Windows character sets)
 
 ## Query options
 
