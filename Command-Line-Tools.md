@@ -50,6 +50,7 @@ The following can also be used, for data sets using character sets not specified
 
     iso-2022 (generic iso-2022 decoding)
     shift-jis (aka windows-31j, ms932)
+    euc-jp (another Japanese encoding)
     big5 (an encoding for traditional Chinese)
     koi8-u (a cyrillic character set)
     latin6, latin7, latin8, latin10 (from iso-8859)
